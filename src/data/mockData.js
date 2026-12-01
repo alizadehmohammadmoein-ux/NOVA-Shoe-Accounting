@@ -1,4 +1,4 @@
-// تمام داده‌ها آزمایشی و صرفاً نمایشی‌اند.
+// داده‌های آزمایشی کانسپت NOVA؛ اعداد صرفاً برای نمایش رابط کاربری هستند.
 import {
   ShoppingBag,
   Receipt,
@@ -20,17 +20,17 @@ export const stats = [
     decimals: 1,
     unit: 'میلیون تومان',
     change: 12.4,
-    tone: 'cyan',
+    tone: 'sales',
     icon: ShoppingBag,
     spark: [22, 28, 25, 34, 31, 40, 38, 46, 48],
   },
   {
     id: 'invoices',
-    label: 'تعداد فاکتورها',
+    label: 'فاکتورهای امروز',
     value: 126,
     unit: 'فاکتور',
     change: 8.1,
-    tone: 'blue',
+    tone: 'neutral',
     icon: Receipt,
     spark: [60, 72, 68, 80, 92, 88, 104, 112, 126],
   },
@@ -40,38 +40,52 @@ export const stats = [
     value: 1840,
     unit: 'جفت',
     change: -3.2,
-    tone: 'purple',
+    tone: 'warning',
     icon: Boxes,
     spark: [2100, 2060, 2020, 1980, 1960, 1930, 1900, 1870, 1840],
   },
   {
     id: 'purchases',
-    label: 'خریدهای ثبت‌شده',
+    label: 'فاکتورهای خرید امروز',
     value: 23,
-    unit: 'خرید',
+    unit: 'فاکتور',
     change: 5.6,
-    tone: 'cyan',
+    tone: 'purchase',
     icon: Truck,
     spark: [12, 14, 13, 17, 16, 19, 20, 22, 23],
   },
 ];
 
 export const months = [
-  'فرو', 'ارد', 'خرد', 'تیر', 'مرد', 'شهر', 'مهر', 'آبا', 'آذر', 'دی', 'بهم', 'اسف',
+  'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
+  'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند',
 ];
 
-// فروش ماهانه به میلیون تومان
+// روند مبالغ ثبت‌شدهٔ فروش و خرید؛ واحد هر مقدار میلیون تومان است.
 export const salesTrend = {
-  current: [310, 342, 368, 355, 402, 438, 471, 455, 502, 540, 566, 612],
-  previous: [280, 300, 322, 340, 351, 372, 390, 405, 421, 433, 450, 478],
+  sales: [310, 342, 368, 355, 402, 438, 471, 455, 502, 540, 566, 612],
+  purchases: [198, 218, 230, 224, 246, 260, 288, 280, 304, 330, 348, 372],
+  dailySales: [42, 68, 54, 91, 77, 104, 86],
+  dailyPurchases: [18, 30, 24, 42, 35, 48, 39],
 };
 
+// سهم هر گروه از مبلغ فروش؛ جمع درصدها برابر با ۱۰۰ است.
 export const categories = [
-  { name: 'اسنیکر', value: 42, color: '#36D6E8' },
-  { name: 'کفش رسمی', value: 24, color: '#579BFF' },
-  { name: 'کتانی ورزشی', value: 18, color: '#8B7CFF' },
-  { name: 'بوت', value: 10, color: '#7FE9F3' },
-  { name: 'صندل و دمپایی', value: 6, color: '#B7AEFF' },
+  { name: 'اسنیکر', value: 42, color: 'var(--category-1)' },
+  { name: 'کفش رسمی', value: 24, color: 'var(--category-2)' },
+  { name: 'کتانی ورزشی', value: 18, color: 'var(--category-3)' },
+  { name: 'بوت', value: 10, color: 'var(--category-4)' },
+  { name: 'صندل و دمپایی', value: 6, color: 'var(--category-5)' },
+];
+
+// خلاصهٔ ماهانهٔ شش ماه اخیر، با داده‌های نمونه.
+export const monthlyReport = [
+  { month: 'اسفند', sales: 612, purchases: 372, salesInvoices: 126, purchaseInvoices: 23 },
+  { month: 'بهمن', sales: 566, purchases: 348, salesInvoices: 119, purchaseInvoices: 21 },
+  { month: 'دی', sales: 540, purchases: 330, salesInvoices: 114, purchaseInvoices: 20 },
+  { month: 'آذر', sales: 502, purchases: 304, salesInvoices: 108, purchaseInvoices: 19 },
+  { month: 'آبان', sales: 455, purchases: 280, salesInvoices: 101, purchaseInvoices: 18 },
+  { month: 'مهر', sales: 471, purchases: 288, salesInvoices: 104, purchaseInvoices: 19 },
 ];
 
 export const activities = [
@@ -79,7 +93,7 @@ export const activities = [
     id: 1,
     type: 'فروش',
     icon: ShoppingBag,
-    tone: 'cyan',
+    tone: 'sales',
     title: 'فاکتور فروش ۱۰۲۴',
     detail: 'اسنیکر چرمی سفید · سایز ۴۱',
     party: 'مریم احمدی',
@@ -92,8 +106,8 @@ export const activities = [
     id: 2,
     type: 'خرید',
     icon: Truck,
-    tone: 'blue',
-    title: 'خرید از تأمین‌کننده',
+    tone: 'purchase',
+    title: 'فاکتور خرید ۲۰۳۱',
     detail: '۶۰ جفت کفش رسمی مردانه',
     party: 'تولیدی آریا',
     amount: 42_000_000,
@@ -105,7 +119,7 @@ export const activities = [
     id: 3,
     type: 'فروش',
     icon: ShoppingBag,
-    tone: 'cyan',
+    tone: 'sales',
     title: 'فاکتور فروش ۱۰۲۳',
     detail: 'کتانی ورزشی مشکی · سایز ۴۳',
     party: 'امیرحسین کریمی',
@@ -131,7 +145,7 @@ export const activities = [
     id: 5,
     type: 'فروش',
     icon: ShoppingBag,
-    tone: 'cyan',
+    tone: 'sales',
     title: 'فاکتور فروش ۱۰۲۲',
     detail: 'صندل تابستانی · سایز ۴۰',
     party: 'علی نوری',

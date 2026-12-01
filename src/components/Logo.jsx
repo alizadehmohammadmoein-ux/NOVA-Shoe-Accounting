@@ -1,10 +1,10 @@
-import { Sparkles } from 'lucide-react';
+import { Calculator } from 'lucide-react';
 
 export default function Logo({ showSub = true }) {
   return (
     <span className="logo">
       <span className="logo__mark" aria-hidden="true">
-        <Sparkles size={22} strokeWidth={2} />
+        <Calculator size={21} strokeWidth={1.8} />
       </span>
       <span>
         <span className="logo__text">NOVA</span>

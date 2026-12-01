@@ -1,65 +1,60 @@
-# NOVA — کانسپت نرم‌افزار حسابداری فروشگاه کفش
+# NOVA — کانسپت حسابداری فروشگاه کفش
 
-نمونهٔ اولیهٔ بصری (UI Prototype) شامل **صفحهٔ ورود** و **داشبورد** با سبک Premium Dark Glassmorphism. در نمایش موبایل، محتوای صفحه بدون تأخیر انیمیشن ظاهر می‌شود.
-بک‌اند، دیتابیس و احراز هویت واقعی وجود ندارد؛ همهٔ داده‌ها آزمایشی‌اند.
+نمونهٔ اولیهٔ رابط کاربری (UI Prototype) برای نرم‌افزار حسابداری فروشگاه کفش. این نسخه روی **صفحهٔ ورود، داشبورد مدیریتی، گزارش‌های تصویری و جدول‌های خلاصه** تمرکز دارد.
 
-مشخصات کامل طراحی: [`DESIGN.md`](./DESIGN.md) · تصاویر خروجی: پوشهٔ [`screenshots/`](./screenshots)
+> تمام داده‌ها آزمایشی هستند. این پروژه بک‌اند، پایگاه داده، احراز هویت یا محاسبات واقعی حسابداری ندارد.
 
 ## فناوری‌ها
-React 18 · Vite 5 · Tailwind CSS 3 · Lucide React · فونت Vazirmatn (بستهٔ `@fontsource`، بدون نیاز به اینترنت در زمان اجرا)
 
-## نصب و اجرا روی macOS
+React 18 · Vite 5 · Tailwind CSS 3 · Lucide React · Vazirmatn
 
-۱. Node.js (نسخهٔ ۱۸ یا بالاتر) را نصب کنید. اگر Homebrew دارید:
+## اجرا در macOS
+
 ```bash
-brew install node
-node -v
-```
-۲. ZIP را باز کنید و در Terminal وارد پوشه شوید:
-```bash
-cd ~/Downloads/NOVA
-```
-۳. وابستگی‌ها را نصب و پروژه را اجرا کنید:
-```bash
+cd ~/Downloads/"NOVA 4"
 npm install
 npm run dev
 ```
-مرورگر روی `http://localhost:5173` باز می‌شود. دکمهٔ «ورود» بدون هیچ بررسی شما را به داشبورد می‌برد.
 
-۴. ساخت نسخهٔ نهایی (اختیاری): `npm run build` ← خروجی در پوشهٔ `dist/`
+آدرس محلی Vite را در مرورگر باز کنید (معمولاً `http://localhost:5173`). دکمهٔ ورود صرفاً برای نمایش مسیر رابط، کاربر را به داشبورد می‌برد.
 
-## باز کردن در VS Code
+## ساخت نسخهٔ نهایی
+
 ```bash
-code .
-```
-(اگر دستور `code` شناخته نشد: VS Code ← Cmd+Shift+P ← «Shell Command: Install 'code' command in PATH»)
-
-## انتقال به GitHub
-```bash
-git init
-git add .
-git commit -m "NOVA initial concept"
-git branch -M main
-git remote add origin https://github.com/<username>/nova.git
-git push -u origin main
+npm run build
 ```
 
-## ساختار
-```
-NOVA/
-├── public/favicon.svg
-├── src/
-│   ├── components/   Sidebar, Header, StatCard, SalesLineChart, CategoryDonut, RecentActivity, SystemStatus, Logo, AmbientBackground
-│   ├── pages/        Login.jsx, Dashboard.jsx
-│   ├── data/         mockData.js   ← داده‌های آزمایشی
-│   ├── utils/        format.js (ارقام فارسی), chart.js (مسیر نمودارها)
-│   ├── styles/       global.css    ← توکن‌های طراحی (CSS Variables) و استایل اجزا
-│   ├── App.jsx, main.jsx
-├── DESIGN.md · README.md · .gitignore · package.json · vite.config.js · tailwind.config.js
+فایل‌های خروجی در پوشهٔ `dist/` قرار می‌گیرند.
+
+## ساختار اصلی
+
+```text
+src/
+├── components/
+│   ├── Header.jsx
+│   ├── Sidebar.jsx
+│   ├── StatCard.jsx
+│   ├── SalesLineChart.jsx
+│   ├── CategoryDonut.jsx
+│   ├── MonthlyReport.jsx
+│   ├── RecentActivity.jsx
+│   ├── SystemStatus.jsx
+│   └── Logo.jsx
+├── data/mockData.js
+├── pages/Login.jsx
+├── pages/Dashboard.jsx
+├── styles/global.css
+└── utils/
+    ├── chart.js
+    └── format.js
 ```
 
-## تغییر رنگ و ظاهر
-همهٔ رنگ‌ها، شعاع‌ها و سایه‌ها در بالای `src/styles/global.css` (بخش `:root`) تعریف شده‌اند؛ با تغییر آن‌ها کل رابط به‌روز می‌شود. نمودارها SVG دست‌نویس‌اند و کتابخانهٔ اضافه لازم ندارند.
+## نکات طراحی
 
-## محدودیت‌ها
-فقط کانسپت بصری است: بدون بک‌اند، دیتابیس، احراز هویت، منطق حسابداری یا انبارداری.
+- ارقام فارسی با جداکنندهٔ هزارگان و ارقام هم‌عرض نمایش داده می‌شوند.
+- نمودار روند، فروش و خرید را در بازه‌های ۱۲ماهه، شش‌ماهه و ۳۰روزه مقایسه می‌کند.
+- نمودار حلقه‌ای سهم گروه‌های کالا از فروش را نمایش می‌دهد.
+- جدول عملکرد، فروش، خرید و تعداد فاکتورها را برای شش ماه اخیر خلاصه می‌کند.
+- تم روشن و تاریک خنثی است و از نور پس‌زمینه، گرادیان و افکت لکه‌ای استفاده نمی‌کند.
+
+مشخصات بصری در [`DESIGN.md`](./DESIGN.md) آمده است.

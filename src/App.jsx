@@ -1,9 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 
-// بدون Router: فقط جابه‌جایی نمایشی بین دو صفحهٔ کانسپت.
 export default function App() {
   const [view, setView] = useState('login');
-  return view === 'login' ? <Login onLogin={() => setView('dashboard')} /> : <Dashboard />;
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('nova-theme') || 'dark'; } catch { return 'dark'; }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('nova-theme', theme); } catch { /* storage may be unavailable */ }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
+
+  return view === 'login'
+    ? <Login theme={theme} onToggleTheme={toggleTheme} onLogin={() => setView('dashboard')} />
+    : <Dashboard theme={theme} onToggleTheme={toggleTheme} />;
 }

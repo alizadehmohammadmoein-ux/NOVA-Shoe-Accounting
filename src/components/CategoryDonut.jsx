@@ -1,63 +1,66 @@
 import { categories } from '../data/mockData';
 import { toFa } from '../utils/format';
 
-const R = 70;
-const C = 2 * Math.PI * R;
-const GAP = 3; // فاصلهٔ بین قطعه‌ها
+const RADIUS = 68;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+const GAP = 4;
 
 export default function CategoryDonut() {
-  const total = categories.reduce((s, c) => s + c.value, 0);
-  let acc = 0;
+  const total = categories.reduce((sum, category) => sum + category.value, 0);
+  let offset = 0;
 
   return (
-    <section className="glass glass-panel reveal" style={{ '--i': 6 }}>
+    <section className="glass glass-panel reveal category-panel" style={{ '--i': 6 }}>
       <div className="panel-head">
         <div>
-          <h2 className="panel-title">سهم دسته‌بندی‌ها</h2>
-          <p className="panel-sub">درصد فروش به تفکیک نوع کفش</p>
+          <h2 className="panel-title">ترکیب فروش گروه کالا</h2>
+          <p className="panel-sub">سهم هر گروه از مبلغ فروش</p>
         </div>
       </div>
 
       <div className="donut-wrap">
-        <svg viewBox="0 0 200 200" className="chart" role="img" aria-label="نمودار دایره‌ای سهم دسته‌بندی‌های فروش">
-          <circle cx="100" cy="100" r={R} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="18" />
-          <g transform="rotate(-90 100 100)">
-            {categories.map((c) => {
-              const len = (c.value / total) * C;
-              const el = (
+        <svg viewBox="0 0 184 184" className="chart donut-chart" role="img" aria-label="نمودار سهم گروه‌های کالا از فروش">
+          <circle cx="92" cy="92" r={RADIUS} fill="none" stroke="var(--chart-track)" strokeWidth="17" />
+          <g transform="rotate(-90 92 92)">
+            {categories.map((category) => {
+              const length = (category.value / total) * CIRCUMFERENCE;
+              const currentOffset = offset;
+              offset += length;
+              return (
                 <circle
-                  key={c.name}
-                  cx="100"
-                  cy="100"
-                  r={R}
+                  key={category.name}
+                  cx="92"
+                  cy="92"
+                  r={RADIUS}
                   fill="none"
-                  stroke={c.color}
-                  strokeWidth="18"
-                  strokeLinecap="round"
-                  strokeDasharray={`${Math.max(len - GAP, 1)} ${C}`}
-                  strokeDashoffset={-acc}
-                />
+                  stroke={category.color}
+                  strokeWidth="17"
+                  strokeLinecap="butt"
+                  strokeDasharray={`${Math.max(length - GAP, 0)} ${CIRCUMFERENCE}`}
+                  strokeDashoffset={-currentOffset}
+                >
+                  <title>{`${category.name}: ${toFa(category.value)} درصد`}</title>
+                </circle>
               );
-              acc += len;
-              return el;
             })}
           </g>
         </svg>
         <div className="donut__center">
           <strong className="num">{toFa(total)}٪</strong>
-          <span>کل فروش</span>
+          <span>کل سهم فروش</span>
         </div>
       </div>
 
       <ul className="donut-legend">
-        {categories.map((c) => (
-          <li key={c.name}>
-            <i style={{ '--c': c.color }} />
-            <span>{c.name}</span>
-            <b className="num">{toFa(c.value)}٪</b>
+        {categories.map((category) => (
+          <li key={category.name}>
+            <i style={{ '--c': category.color }} />
+            <span>{category.name}</span>
+            <b className="num">{toFa(category.value)}٪</b>
           </li>
         ))}
       </ul>
+      <p className="chart-footnote">مبنای محاسبه: مبلغ فروش ثبت‌شده · دادهٔ آزمایشی</p>
     </section>
   );
 }

@@ -40,7 +40,7 @@ export default function RecentActivity() {
                     </div>
                   </td>
                   <td>{a.party}</td>
-                  <td className="num">{toFa(a.amount)}</td>
+                  <td className="num numeric-cell">{toFa(a.amount)}</td>
                   <td><span className={`badge tone-${a.statusTone}`}>{a.status}</span></td>
                   <td style={{ color: 'var(--text-secondary)' }}>{a.time}</td>
                 </tr>

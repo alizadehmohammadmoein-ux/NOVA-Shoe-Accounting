@@ -1,7 +1,11 @@
-// نمایش اعداد با ارقام فارسی و جداکنندهٔ هزارگان
-export const toFa = (value, options = {}) =>
-  Number(value).toLocaleString('fa-IR', options);
+// قالب‌بندی اعداد فارسی با جداکنندهٔ هزارگان و ارقام هم‌عرض.
+export const toFa = (value, options = {}) => {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return '—';
+  return number.toLocaleString('fa-IR', options);
+};
 
-// مثال: 48.2 → «۴۸٫۲»
 export const toFaDecimal = (value, digits = 1) =>
   toFa(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+
+export const toFaMoney = (value) => `${toFa(value)} تومان`;

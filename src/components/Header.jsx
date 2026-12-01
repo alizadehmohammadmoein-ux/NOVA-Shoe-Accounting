@@ -1,7 +1,7 @@
-import { Menu, Search, Bell } from 'lucide-react';
+import { Menu, Search, Bell, Sun, Moon } from 'lucide-react';
 import { user } from '../data/mockData';
 
-export default function Header({ title, onMenu }) {
+export default function Header({ title, onMenu, theme, onToggleTheme }) {
   return (
     <header className="topbar">
       <button className="icon-btn topbar__menu" onClick={onMenu} aria-label="باز کردن منو">
@@ -22,6 +22,10 @@ export default function Header({ title, onMenu }) {
           aria-label="جست‌وجو"
         />
       </div>
+
+      <button className="icon-btn" onClick={onToggleTheme} aria-label="تغییر پوسته">
+        {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+      </button>
 
       <button className="icon-btn" aria-label="اعلان‌ها">
         <Bell size={20} />
