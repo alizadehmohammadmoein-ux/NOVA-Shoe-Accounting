@@ -12,12 +12,12 @@ export default function Header({ title, onMenu, theme, onToggleTheme }) {
       <div className="topbar__spacer" />
 
       <div className="search">
-        <span className="input-wrap__icon" aria-hidden="true">
+        <span className="search__icon" aria-hidden="true">
           <Search size={18} />
         </span>
         <input
           className="input"
-          type="search"
+          type="text"
           placeholder="جست‌وجوی فاکتور، کالا، مشتری…"
           aria-label="جست‌وجو"
         />

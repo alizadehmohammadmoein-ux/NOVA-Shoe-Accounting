@@ -177,7 +177,21 @@ button { cursor: pointer; }
 .topbar__title { margin: 0; font-size: 19px; font-weight: 650; white-space: nowrap; }
 .topbar__spacer { flex: 1; }
 .search { position: relative; width: 300px; max-width: 32vw; }
-.search .input { height: 42px; padding-inline: 40px 12px; }
+.search__icon {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search .input {
+  height: 42px;
+  padding-inline: 40px 12px;
+  text-align: right;
+}
 .profile { height: 42px; display: flex; align-items: center; gap: 9px; padding: 3px 5px 3px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .avatar { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #dfe6df; color: #344c39; font-size: 12px; font-weight: 700; }
 .profile__meta { line-height: 1.35; text-align: start; }
