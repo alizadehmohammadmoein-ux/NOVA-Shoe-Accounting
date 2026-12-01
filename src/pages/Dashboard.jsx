@@ -28,7 +28,7 @@ export default function Dashboard({ theme, onToggleTheme }) {
         <section className="glass glass-panel welcome reveal" aria-label="خوش‌آمدگویی">
           <div>
             <h2 className="welcome__title">
-              سلام {user.name.split(' ')[0]}، <span>گزارش امروز فروشگاه</span>
+              سلام {user.name}، <span>گزارش امروز فروشگاه</span>
             </h2>
             <p className="welcome__desc">
               خلاصهٔ گردش فروش، خرید و موجودی کالاهای فروشگاه در یک نگاه.

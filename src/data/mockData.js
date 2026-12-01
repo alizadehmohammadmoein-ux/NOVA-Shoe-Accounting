@@ -10,7 +10,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
-export const user = { name: 'سارا محمدی', role: 'مدیر فروشگاه', initial: 'س' };
+export const user = { name: 'محمد معین', role: 'مدیر فروشگاه', initial: 'م' };
 
 export const stats = [
   {
